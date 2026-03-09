@@ -1,0 +1,324 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap");
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #00123de5;
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Animated background blobs */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+  z-index: 0;
+  animation: blobDrift 12s ease-in-out infinite alternate;
+}
+
+body::before {
+  width: 480px;
+  height: 480px;
+  background: #2a69f3;
+  top: -100px;
+  left: -120px;
+}
+
+body::after {
+  width: 380px;
+  height: 380px;
+  background: #0ea5e9;
+  bottom: -80px;
+  right: -80px;
+  animation-delay: -6s;
+}
+
+@keyframes blobDrift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, 30px) scale(1.12);
+  }
+}
+
+/* ── Container ── */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 520px;
+  padding: 38px 34px 34px;
+  border-radius: 24px;
+  background: rgba(7, 33, 109, 0.842);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Header ── */
+.container h1 {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+  color: #f0f4ff;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.container h1 span.accent {
+  color: #3b82f6;
+}
+
+.subtitle {
+  color: rgba(160, 180, 230, 0.45);
+  font-size: 0.82rem;
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+
+/* ── Input Row ── */
+.todo-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.todo-input input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: #e2e8ff;
+  font-family: "DM Sans", sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.todo-input input::placeholder {
+  color: rgba(148, 163, 210, 0.35);
+}
+
+.todo-input input:focus {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.07);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* ADD button */
+.btn-add {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
+  line-height: 1;
+}
+
+.btn-add:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.6);
+}
+
+.btn-add:active {
+  transform: scale(0.95);
+}
+
+/* UPDATE button */
+.btn-update {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+}
+
+.btn-update:hover {
+  background: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+}
+
+.btn-update:active {
+  transform: scale(0.95);
+}
+
+/* ── Task Count ── */
+.todo-count {
+  font-size: 0.75rem;
+  color: rgba(148, 163, 210, 0.4);
+  margin-bottom: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+/* ── List ── */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 4px;
+}
+.todo-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.todo-list::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.25);
+  border-radius: 4px;
+}
+
+/* ── List Item ── */
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  border-radius: 14px;
+  padding: 12px 14px;
+  animation: slideIn 0.25s ease both;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.todo-list li:hover {
+  background: rgba(59, 130, 246, 0.07);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+/* Editing highlight */
+.todo-list li.editing {
+  border-color: #0ea5e9;
+  background: rgba(14, 165, 233, 0.08);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.15);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Item number */
+.item-num {
+  font-family: "Syne", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(59, 130, 246, 0.6);
+  min-width: 20px;
+}
+
+/* Item text */
+.item-text {
+  flex: 1;
+  color: rgba(220, 230, 255, 0.85);
+  font-size: 0.93rem;
+  word-break: break-word;
+}
+
+/* ── Action Buttons ── */
+.btn-edit,
+.btn-delete {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  transition: transform 0.15s, background 0.2s;
+  font-family: "DM Sans", sans-serif;
+}
+
+.btn-edit {
+  background: rgba(14, 165, 233, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(14, 165, 233, 0.22);
+}
+
+.btn-edit:hover {
+  background: rgba(14, 165, 233, 0.25);
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(128, 32, 32, 0.2);
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.22);
+  transform: scale(1.05);
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 36px 0 20px;
+  color: rgba(148, 163, 210, 0.25);
+  font-size: 0.88rem;
+}
+
+.empty-state .empty-icon {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
